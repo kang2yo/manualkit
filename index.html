@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ManualKit — 100% Local SOP &amp; Step-by-Step Manual Builder for Chrome</title>
+  <meta name="description" content="Turn browser clicks into clean step-by-step manuals & SOPs 100% locally. Auto-blur PII & export to PDF, Word (.docx), Google Docs, HTML, or Markdown. Zero cloud upload." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    header {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #4f46e5, #312e81);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .hero {
+      text-align: center;
+      padding: 72px 0 52px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 auto 16px;
+      max-width: 780px;
+    }
+    .hero p {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+    .cta-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 10px 24px rgba(79,70,229,0.25); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: #cbd5e1; background: #f8fafc; }
+    .section { padding: 48px 0; }
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      margin: 0 0 32px;
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.03);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p { margin: 0; font-size: 14px; color: var(--muted); }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .price-card.featured {
+      border: 2px solid var(--primary);
+      box-shadow: 0 16px 36px rgba(79,70,229,0.12);
+    }
+    .price-tag { font-size: 36px; font-weight: 800; margin: 10px 0 4px; letter-spacing: -0.03em; }
+    .price-note { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .checklist { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      margin-top: 40px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a:hover { color: var(--text); text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-mark">M</span>
+        <span>ManualKit</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:briankang9106@gmail.com">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">100% Local Offline Chrome Extension · Zero Cloud Upload</span>
+      <h1>Turn browser clicks into step-by-step SOP manuals in 30 seconds.</h1>
+      <p>
+        Record any web workflow privately inside Chrome. Automatically blur sensitive emails &amp; API keys locally, then copy into Google Docs / Notion or export to PDF, Word (.docx), HTML, and Markdown.
+      </p>
+      <div class="cta-row">
+        <a href="#pricing" class="btn btn-primary">Get ManualKit for Chrome</a>
+        <a href="#features" class="btn btn-outline">Explore Features</a>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2 class="section-title">Built for privacy-conscious teams &amp; freelancers</h2>
+      <p class="section-sub">Everything runs locally in your browser's IndexedDB. Your internal dashboards never touch a remote server.</p>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Auto-Capture Clicks &amp; Navigation</h3>
+          <p>Click Record and walk through your workflow. ManualKit captures screenshots, click indicators, form actions, and multi-tab page navigations automatically.</p>
+        </div>
+        <div class="card">
+          <h3>1-Click Auto-Blur PII</h3>
+          <p>Locally detects visible emails, phone numbers, card numbers, API keys, and sensitive inputs, burning permanent pixel-blur redactions directly into exported images.</p>
+        </div>
+        <div class="card">
+          <h3>Copy for Google Docs &amp; Notion</h3>
+          <p>Copy your entire formatted manual with browser-framed screenshots to your clipboard and paste straight into Google Docs, Notion, Confluence, or Gmail.</p>
+        </div>
+        <div class="card">
+          <h3>PDF, Word (.docx), HTML &amp; MD</h3>
+          <p>Export crisp searchable Vector PDFs, native Microsoft Word (.docx) files, single-file standalone HTML docs, or Markdown + PNG ZIP archives — all 100% offline.</p>
+        </div>
+        <div class="card">
+          <h3>Executive Visual Polish</h3>
+          <p>Wrap captures in a clean browser chrome bar, switch between numbered click badges and classic rings, apply Spotlight dimming, or Focus Zoom around small buttons.</p>
+        </div>
+        <div class="card">
+          <h3>No Subscription Trap</h3>
+          <p>Escape $29/seat/month cloud SOP subscriptions. Start free forever, or unlock Pro Lifetime with a single one-time payment via Polar.sh.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <h2 class="section-title">Simple, one-time pricing</h2>
+      <p class="section-sub">Pay once, own forever. No recurring per-seat monthly bills.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Free Forever</h3>
+          <div class="price-tag">$0</div>
+          <div class="price-note">No account required · 100% local</div>
+          <ul class="checklist">
+            <li>✓ Unlimited local recordings in Chrome</li>
+            <li>✓ Auto click, input &amp; navigation capture</li>
+            <li>✓ Built-in Blur, Blackout &amp; 1-Click Auto-Blur PII</li>
+            <li>✓ Copy for Google Docs, Notion &amp; Gmail</li>
+            <li>✓ Export Vector PDF, HTML &amp; Markdown ZIP (up to 10 steps/guide)</li>
+          </ul>
+        </div>
+
+        <div class="price-card featured">
+          <h3>Pro Lifetime</h3>
+          <div class="price-tag">$29</div>
+          <div class="price-note">One-time payment · Up to 3 devices · Lifetime updates</div>
+          <ul class="checklist">
+            <li>✓ Unlimited steps per exported guide</li>
+            <li>✓ Native Microsoft Word (.docx) export</li>
+            <li>✓ Watermark-free PDF &amp; custom white-label brand header</li>
+            <li>✓ Spotlight Dimming &amp; Smart Focus Zoom</li>
+            <li>✓ Highlight Boxes, Arrows &amp; portable JSON team backups</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>© 2026 MADEBYDEVK · ManualKit Chrome Extension</div>
+      <div class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:briankang9106@gmail.com">briankang9106@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
